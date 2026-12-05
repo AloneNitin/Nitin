@@ -1021,8 +1021,6 @@ body.dark .saved-tab{background:#252e40!important;color:#bdc6d8!important}
 body.dark .saved-tab.active,body.dark .main-tab.active{background:rgba(125,140,255,.17)!important;color:#bac5ff!important}
 @media(min-width:760px){.full-page .page-topbar{padding-left:max(18px,calc((100% - 760px)/2));padding-right:max(18px,calc((100% - 760px)/2))}.saved-tabs{padding-left:max(14px,calc((100% - 760px)/2));padding-right:max(14px,calc((100% - 760px)/2))}}
 
-</style>
-<style>
 /* Creator Studio finishing pass: clear stages, consistent fields and accessible touch targets */
 #fileUpload .klyro-studio-intro{padding:4px 2px 15px;margin:0 0 14px;border-bottom:1px solid var(--klyro-line,rgba(112,126,154,.16))}
 #fileUpload .klyro-studio-intro h3{font-size:22px;letter-spacing:-.75px}
@@ -1498,8 +1496,7 @@ body.dark #fileUpload .sheet-content>input[type=text],body.dark #fileUpload .she
 
 <div id="fileUpload" class="sheet">
     <div class="sheet-header">Creator Studio <span class="sheet-close" onclick="closeUpload()">✕</span></div>
-    <div class="sheet-content klyro-upload-content">
-        <div class="klyro-studio-intro"><span class="klyro-eyebrow">KLYRO CREATOR STUDIO</span><h3>Create something worth sharing</h3><p>Choose your media, refine it with the built-in editor, then publish with the right audience and details.</p><div class="klyro-studio-steps" aria-label="Creation steps"><span class="active"><b>01</b> Media</span><i></i><span><b>02</b> Edit</span><i></i><span><b>03</b> Publish</span></div></div>
+    <div class="sheet-content">
         <input type="text" id="vTitle" placeholder="Title (+ #hashtags)" style="width:100%;padding:10px;margin-bottom:10px;border:1px solid #dbdbdb;border-radius:8px">
         <div style="margin-bottom:12px;padding:12px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px"><label for="storyVisibility" style="display:block;font-weight:700;margin-bottom:6px">Post audience</label><select id="storyVisibility" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px"><option value="public">Everyone (account privacy applies)</option><option value="closeFriends">💚 Close Friends only</option></select><button type="button" onclick="openCloseFriends()" style="margin-top:8px;color:#15803d;font-weight:700">Manage Close Friends →</button></div>
         <label style="display:block;padding:20px;background:#fafafa;border:2px dashed #dbdbdb;border-radius:8px;text-align:center;margin-bottom:10px;cursor:pointer">
