@@ -3929,7 +3929,7 @@ window.uploadVideo=async()=>{
         closeUpload();
         document.getElementById('vTitle').value='';
         document.getElementById('vCaption').value='';document.getElementById('vMentions').value='';document.getElementById('vHashtags').value='';
-        document.getElementById('vMusicFile').value='';clearCreatorAudioPreview();document.getElementById('vCoverFile').value='';document.getElementById('vFile').value='';
+        const musicInput=document.getElementById('vMusicFile');if(musicInput)musicInput.value='';clearCreatorAudioPreview();document.getElementById('vCoverFile').value='';document.getElementById('vFile').value='';
         document.getElementById('previewBox').style.display='none';document.getElementById('previewMeta').style.display='none';document.getElementById('previewImg').style.display='none';document.getElementById('previewVid').style.display='none';if(window.previewMediaObjectUrl){URL.revokeObjectURL(window.previewMediaObjectUrl);window.previewMediaObjectUrl='';}
         loadVideos();
     }catch(e){
