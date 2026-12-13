@@ -3617,6 +3617,22 @@ window.saveProfile=async()=>{
     try{
         await updateProfile(currentUser,{displayName:n,photoURL:p});
         if(currentUserDocId) await updateDoc(doc(db,"users",currentUserDocId),{name:n,pic:p,bio:b,username:u,website,instagram:socials.instagram,youtube:socials.youtube,tiktok:socials.tiktok,facebook:socials.facebook,x:socials.x,linkedin:socials.linkedin,publicEmail,publicPhone});
+        // Keep the public projection in sync with the legacy account profile.
+        // Native Klyro reads avatars and creator identity from public_profiles.
+        try {
+            const publicRef=doc(db,"public_profiles",currentUser.uid);
+            const publicSnap=await getDoc(publicRef);
+            const publicData={uid:currentUser.uid,name:n,username:u,pic:p,bio:b,isPrivate:isPrivateAccount===true,verified:false,updatedAt:Date.now()};
+            if(publicSnap.exists()){
+                if(publicSnap.data().uid!==currentUser.uid) throw new Error("Public profile identity does not match this account.");
+                await updateDoc(publicRef,{name:n,pic:p,bio:b,isPrivate:isPrivateAccount===true,updatedAt:Date.now()});
+            }else{
+                await setDoc(publicRef,publicData);
+            }
+        } catch(publicProfileError) {
+            console.warn("Public profile sync failed; legacy profile remains saved.",publicProfileError);
+            toast("Profile saved, but Native profile sync needs repair.");
+        }
         await setDoc(doc(db,"private_profiles",currentUser.uid),{uid:currentUser.uid,contactEmail,contactPhone,dob,updatedAt:Date.now()},{merge:true});
         try{let vs=await getDocs(query(collection(db,"videos"),where("owner","==",oldName)));for(let d of vs.docs)await updateDoc(doc(db,"videos",d.id),{owner:n,ownerPic:p});}catch(e){}
         try{let ss=await getDocs(query(collection(db,"stories"),where("owner","==",oldName)));for(let d of ss.docs)await updateDoc(doc(db,"stories",d.id),{owner:n,ownerPic:p});}catch(e){}
