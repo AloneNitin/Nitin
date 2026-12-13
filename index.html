@@ -5252,5 +5252,10 @@ window.closePublicStore=()=>{document.getElementById("klyroPublicStore").classLi
  if(document.body&&window.MutationObserver){new MutationObserver(enhance).observe(document.body,{childList:true,subtree:true});}
 })();
 </script>
+<script id="klyro-pwa-registration">
+if("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost")){
+ window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(()=>{}),{once:true});
+}
+</script>
 </body>
 </html>
